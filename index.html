@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>变态人格倾向测试</title>
+
+<style>
+body {
+    background: #0a0a0a;
+    color: #ff1a1a;
+    font-family: "Arial", sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: #141414;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(255,0,0,0.4);
+}
+
+h1 {
+    color: #ff3333;
+}
+
+.question {
+    margin: 20px 0;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin: 6px 0;
+    cursor: pointer;
+}
+
+button {
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #cc0000;
+}
+
+.result {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.progress {
+    height: 8px;
+    background: #333;
+    border-radius: 5px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: red;
+    transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🖤 变态人格倾向测试 🖤</h1>
+<p>请诚实回答。没有人会知道你的选择。</p >
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. 如果喜欢的人忽冷忽热，你会：</p >
+<label><input type="radio" name="q1" value="3"> 更加执着，想掌控局面</label>
+<label><input type="radio" name="q1" value="2"> 表面冷静，暗中观察</label>
+<label><input type="radio" name="q1" value="1"> 直接放弃</label>
+</div>
+
+<div class="question">
+<p>2. 你是否会反复回看某段聊天记录？</p >
+<label><input type="radio" name="q2" value="3"> 经常，逐字分析</label>
+<label><input type="radio" name="q2" value="2"> 偶尔</label>
+<label><input type="radio" name="q2" value="1"> 几乎不会</label>
+</div>
+
+<div class="question">
+<p>3. 你更偏爱哪种情感张力？</p >
+<label><input type="radio" name="q3" value="3"> 病娇型、占有欲强</label>
+<label><input type="radio" name="q3" value="2"> 若即若离</label>
+<label><input type="radio" name="q3" value="1"> 稳定安全</label>
+</div>
+
+<div class="question">
+<p>4. 当关系失控时，你会：</p >
+<label><input type="radio" name="q4" value="3"> 情绪极端化</label>
+<label><input type="radio" name="q4" value="2"> 强忍波动</label>
+<label><input type="radio" name="q4" value="1"> 冷处理</label>
+</div>
+
+<div class="question">
+<p>5. 你是否幻想过“如果世界只剩你们两人”？</p >
+<label><input type="radio" name="q5" value="3"> 有，而且很具体</label>
+<label><input type="radio" name="q5" value="2"> 想过</label>
+<label><input type="radio" name="q5" value="1"> 没有</label>
+</div>
+
+<button type="button" onclick="calculateResult()">查看我的人格倾向</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+const totalQuestions = 5;
+const radios = document.querySelectorAll("input[type=radio]");
+radios.forEach(radio => {
+    radio.addEventListener("change", updateProgress);
+});
+
+function updateProgress() {
+    const answered = new FormData(document.getElementById("quizForm"));
+    let count = 0;
+    for (let value of answered.values()) {
+        count++;
+    }
+    const percent = (count / totalQuestions) * 100;
+    document.getElementById("progressBar").style.width = percent + "%";
+}
+
+function calculateResult() {
+    let total = 0;
+    const formData = new FormData(document.getElementById("quizForm"));
+    for (let value of formData.values()) {
+        total += parseInt(value);
+    }
+
+    let resultText = "";
+
+    if (total <= 6) {
+        resultText = "🕊 你偏理性型人格，控制欲较低，情绪波动小。";
+    } 
+    else if (total <= 10) {
+        resultText = "🌗 你具备一定执念倾向，在情感中容易陷入深度投入。";
+    } 
+    else {
+        resultText = "🖤 高强度情感型人格 —— 占有欲强、情绪浓烈、沉浸式投入。";
+    }
+
+    document.getElementById("result").innerText = resultText;
+}
+
+</script>
+
+</body>
+</html>
